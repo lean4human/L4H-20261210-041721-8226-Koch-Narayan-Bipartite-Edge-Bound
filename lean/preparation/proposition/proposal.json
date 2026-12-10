@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple bipartite graph without isolated vertices, with order $n=|V|$ and domination number $\\gamma=\\gamma(G)$.",
+      "id": "graph-domain",
+      "lean_fragment": "exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    G.IsBipartite → (∀ v, ¬ G.IsIsolated v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A dominating set is a subset $D\\subseteq V$ such that every vertex outside $D$ is adjacent to a vertex in $D$.",
+      "id": "dominating-set",
+      "lean_fragment": "def KochNarayan.isDominating {V : Type} (G : SimpleGraph V) (D : Set V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domination number $\\gamma(G)$ is the minimum cardinality of such a set.",
+      "id": "domination-number",
+      "lean_fragment": "noncomputable def KochNarayan.dominationNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ D : Finset V, KochNarayan.isDominating G (D : Set V) ∧ D.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Uniqueness means that exactly one dominating set has cardinality $\\gamma(G)$.",
+      "id": "unique-minimum",
+      "lean_fragment": "(∃! D : Set V, KochNarayan.isDominating G D ∧\n      D.ncard = KochNarayan.dominationNumber G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gamma\\ge 2$, and $n\\ge 3\\gamma$.",
+      "id": "numerical-hypotheses",
+      "lean_fragment": "2 ≤ KochNarayan.dominationNumber G →\n    3 * KochNarayan.dominationNumber G ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a&=\\left\\lceil\\frac{\\gamma}{2}\\right\\rceil,\\qquad b=\\left\\lfloor\\frac{\\gamma}{2}\\right\\rfloor,",
+      "id": "rounding",
+      "lean_fragment": "noncomputable def KochNarayan.halfCeil (k : ℕ) : ℤ := ⌈(k : ℚ) / 2⌉\n\nnoncomputable def KochNarayan.halfFloor (k : ℕ) : ℤ := ⌊(k : ℚ) / 2⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi(n,\\gamma)&=\\max\\{0,n-3\\gamma-2a-b+1\\},",
+      "id": "summation-limit",
+      "lean_fragment": "noncomputable def KochNarayan.phi (n gamma : ℕ) : ℤ :=\n  max 0 ((n : ℤ) - 3 * gamma - 2 * KochNarayan.halfCeil gamma -\n    KochNarayan.halfFloor gamma + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m(n,\\gamma)&=2\\gamma+2ab+\\min\\{n-3\\gamma,2a-b+1\\}(2a+1)\\\\\n&\\quad+\\sum_{i=1}^{\\Phi(n,\\gamma)}\\left(2a+1+\\left\\lceil\\frac{i}{2}\\right\\rceil\\right).",
+      "id": "bound-formula",
+      "lean_fragment": "noncomputable def KochNarayan.bound (n gamma : ℕ) : ℤ :=\n  2 * gamma + 2 * KochNarayan.halfCeil gamma * KochNarayan.halfFloor gamma +\n    min ((n : ℤ) - 3 * gamma)\n      (2 * KochNarayan.halfCeil gamma - KochNarayan.halfFloor gamma + 1) *\n      (2 * KochNarayan.halfCeil gamma + 1) +\n    ∑ i ∈ Finset.Icc (1 : ℤ) (KochNarayan.phi n gamma),\n      ((2 * KochNarayan.halfCeil gamma + 1) + ⌈(i : ℚ) / 2⌉)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that every such graph satisfies $|E|\\le m(n,\\gamma)$.",
+      "id": "edge-inequality",
+      "lean_fragment": "(G.edgeFinset.card : ℤ) ≤ KochNarayan.bound (Fintype.card V)\n      (KochNarayan.dominationNumber G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum is zero when $\\Phi(n,\\gamma)=0$.",
+      "id": "empty-sum",
+      "lean_fragment": "∑ i ∈ Finset.Icc (1 : ℤ) (KochNarayan.phi n gamma),\n      ((2 * KochNarayan.halfCeil gamma + 1) + ⌈(i : ℚ) / 2⌉)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-58e5a6bfd85e886b8a958cbf5e3e86dc2afeb0a1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target encodes the full universal upper-bound conjecture with the printed cutoff, exact integer summation and every graph hypothesis.",
+      "credit": "Garrison Koch and Darren Narayan proposed Conjecture 1 in arXiv:2511.01719v1 on 3 November 2025 and proved the two boundary cases. The complete printed conjecture is refuted by the separately credited TrureTuring declaration KochNarayanRefutation.result.",
+      "motivation": "Koch and Narayan ask how bipartiteness affects the maximum edge count of a graph whose minimum dominating set is unique.",
+      "statement": "Let $G=(V,E)$ be a finite simple bipartite graph without isolated vertices, with order $n=|V|$ and domination number $\\gamma=\\gamma(G)$. Suppose that $G$ has a unique minimum dominating set, $\\gamma\\ge 2$, and $n\\ge 3\\gamma$. Define the proposed bound by\n\n$$\n\\begin{aligned}\na&=\\left\\lceil\\frac{\\gamma}{2}\\right\\rceil,\\qquad b=\\left\\lfloor\\frac{\\gamma}{2}\\right\\rfloor,\\\\\n\\Phi(n,\\gamma)&=\\max\\{0,n-3\\gamma-2a-b+1\\},\\\\\nm(n,\\gamma)&=2\\gamma+2ab+\\min\\{n-3\\gamma,2a-b+1\\}(2a+1)\\\\\n&\\quad+\\sum_{i=1}^{\\Phi(n,\\gamma)}\\left(2a+1+\\left\\lceil\\frac{i}{2}\\right\\rceil\\right).\n\\end{aligned}\n$$\n\nProve or disprove that every such graph satisfies $|E|\\le m(n,\\gamma)$. The sum is zero when $\\Phi(n,\\gamma)=0$.",
+      "title": "Koch–Narayan Conjecture 1 on the edge bound for uniquely dominatable bipartite graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留猜想 1 的全部图论假设、全称上界方向、印刷公式的求和上限和精确整数求和。",
+      "credit": "Garrison Koch 与 Darren Narayan 于 2025 年 11 月 3 日在 arXiv:2511.01719v1 中提出猜想 1 并证明两个边界情形。TrureTuring 的固定声明 KochNarayanRefutation.result 否证完整的印刷命题。",
+      "motivation": "Koch 和 Narayan 研究在最小支配集唯一的条件下，二分性怎样影响图的最大边数。",
+      "statement": "设 $G=(V,E)$ 是无孤立顶点的有限简单二分图，顶点数为 $n=|V|$，支配数为 $\\gamma=\\gamma(G)$。假设 $G$ 有唯一的最小支配集，且 $\\gamma\\ge 2$、$n\\ge 3\\gamma$。定义猜想中的上界\n\n$$\n\\begin{aligned}\na&=\\left\\lceil\\frac{\\gamma}{2}\\right\\rceil,\\qquad b=\\left\\lfloor\\frac{\\gamma}{2}\\right\\rfloor,\\\\\n\\Phi(n,\\gamma)&=\\max\\{0,n-3\\gamma-2a-b+1\\},\\\\\nm(n,\\gamma)&=2\\gamma+2ab+\\min\\{n-3\\gamma,2a-b+1\\}(2a+1)\\\\\n&\\quad+\\sum_{i=1}^{\\Phi(n,\\gamma)}\\left(2a+1+\\left\\lceil\\frac{i}{2}\\right\\rceil\\right).\n\\end{aligned}\n$$\n\n证明或否证每个满足上述条件的图均有 $|E|\\le m(n,\\gamma)$。当 $\\Phi(n,\\gamma)=0$ 时，求和项为零。",
+      "title": "Koch–Narayan 猜想 1：具有唯一最小支配集的二分图的边数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041721-8226-Koch-Narayan-Bipartite-Edge-Bound",
+  "review_scope": {
+    "boundary_cases": "Gamma = 2 and n = 3 gamma are included, and every Phi of zero yields an empty sum. Gamma = 1 and n below 3 gamma are outside the quantified assumptions.",
+    "correspondence": {
+      "conclusion": "Every such graph has edge count at most the printed m(n, gamma), with the integer sum indexed from one through the printed Phi.",
+      "correspondence": "The Lean target uses a finite type, SimpleGraph, a minimum over attained natural cardinalities, unique existence on Set V and an integer inequality using exact rational half-roundings.",
+      "definitions": "The graph order counts vertices. The domination number is the least cardinality of a vertex subset that contains or neighbors each vertex. Graph size counts edges.",
+      "hypotheses": "The graph is finite and simple, bipartite, has no isolated vertex and has one minimum dominating set. Its domination number is at least two and its order is at least three times that number.",
+      "reviewer": "site-review-y_-hQBFjCVgQwyKKSdL9UBxu8qso1k9QSPbhJZQeC0c",
+      "scope": "The target is the universal upper bound of Conjecture 1 as printed. Theorem 4 and Corollary 7 are separate existence claims. Theorems 11 and 12 record the two source-proved ranges. The pin identifies the later formal refutation of the whole conjecture.",
+      "source_statement": "The source is Koch and Narayan, arXiv:2511.01719v1, Conjecture 1 on p. 2, with the finite simple graph, domination and uniqueness definitions on p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its mathematical ingredients are finite simple graphs, the bipartite and isolate predicates, finite set cardinality, natural infima and exact integer sums.",
+    "domains": "Graph vertices form a finite type, and disconnected graphs are allowed. The vertex and domination counts are natural numbers. The formula uses integers with rational quotients for rounding.",
+    "nonvacuity": "Two disjoint three-vertex paths meet the hypotheses at n = 6 and gamma = 2. The fixed TrureTuring counterexample also meets them at n = 14 and gamma = 4.",
+    "preparer": "site-publication-58e5a6bfd85e886b8a958cbf5e3e86dc2afeb0a1",
+    "reviewer": "site-review-y_-hQBFjCVgQwyKKSdL9UBxu8qso1k9QSPbhJZQeC0c",
+    "source_sha256": "9c1ee6b9c78b51c1b1938b85fe31f90640eafa7a818c2f5c61c8badfb5ba9e48",
+    "target_digest": "86902356e45e3e3be1d32f292922ef733c7fc8f8d5678738e57c2901946fccc3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Garrison Koch",
+      "Darren Narayan"
+    ],
+    "locator": "Conjecture 1, arXiv:2511.01719v1, printed and PDF p. 2. §1, p. 1, defines domination and uniqueness.",
+    "path": "README.md",
+    "prior_credit": "Koch and Narayan propose Conjecture 1 and prove the cases γ = 2 (Theorem 11) and n = 3γ (Theorem 12). TrureTuring’s fixed Lean declaration KochNarayanRefutation.result refutes the complete printed universal statement with a 14-vertex, 28-edge bipartite graph without isolated vertices whose unique minimum dominating set has four vertices. The printed m(14, 4) is 26. The citation identifies the formal result without a claim of world priority.",
+    "revision": "58e5a6bfd85e886b8a958cbf5e3e86dc2afeb0a1",
+    "sha256": "9c1ee6b9c78b51c1b1938b85fe31f90640eafa7a818c2f5c61c8badfb5ba9e48"
+  },
+  "source_digest": "9c1ee6b9c78b51c1b1938b85fe31f90640eafa7a818c2f5c61c8badfb5ba9e48",
+  "sources": {
+    "README.md": {
+      "sha256": "9c1ee6b9c78b51c1b1938b85fe31f90640eafa7a818c2f5c61c8badfb5ba9e48"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.DegreeSum\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.Bipartite\nimport Mathlib.Data.Set.Card\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Tactic\n\nopen scoped BigOperators\n\n/-- A set dominates if every vertex belongs to it or has a neighbor in it. -/\ndef KochNarayan.isDominating {V : Type} (G : SimpleGraph V) (D : Set V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w\n\n/-- The least cardinality of a finite dominating set. -/\nnoncomputable def KochNarayan.dominationNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ D : Finset V, KochNarayan.isDominating G (D : Set V) ∧ D.card = n}\n\nnoncomputable def KochNarayan.halfCeil (k : ℕ) : ℤ := ⌈(k : ℚ) / 2⌉\n\nnoncomputable def KochNarayan.halfFloor (k : ℕ) : ℤ := ⌊(k : ℚ) / 2⌋\n\n/-- The summation limit printed in Conjecture 1. -/\nnoncomputable def KochNarayan.phi (n gamma : ℕ) : ℤ :=\n  max 0 ((n : ℤ) - 3 * gamma - 2 * KochNarayan.halfCeil gamma -\n    KochNarayan.halfFloor gamma + 1)\n\n/-- The proposed edge bound with the inclusive sum over integers. -/\nnoncomputable def KochNarayan.bound (n gamma : ℕ) : ℤ :=\n  2 * gamma + 2 * KochNarayan.halfCeil gamma * KochNarayan.halfFloor gamma +\n    min ((n : ℤ) - 3 * gamma)\n      (2 * KochNarayan.halfCeil gamma - KochNarayan.halfFloor gamma + 1) *\n      (2 * KochNarayan.halfCeil gamma + 1) +\n    ∑ i ∈ Finset.Icc (1 : ℤ) (KochNarayan.phi n gamma),\n      ((2 * KochNarayan.halfCeil gamma + 1) + ⌈(i : ℚ) / 2⌉)\n\n/-- Koch and Narayan, arXiv 2511.01719v1, Conjecture 1. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    G.IsBipartite → (∀ v, ¬ G.IsIsolated v) →\n    (∃! D : Set V, KochNarayan.isDominating G D ∧\n      D.ncard = KochNarayan.dominationNumber G) →\n    2 ≤ KochNarayan.dominationNumber G →\n    3 * KochNarayan.dominationNumber G ≤ Fintype.card V →\n    (G.edgeFinset.card : ℤ) ≤ KochNarayan.bound (Fintype.card V)\n      (KochNarayan.dominationNumber G)\n",
+    "state": "preparing",
+    "target_digest": "86902356e45e3e3be1d32f292922ef733c7fc8f8d5678738e57c2901946fccc3"
+  },
+  "target_id": "proposition"
+}
