@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs are in scope, and the order and domination number thresholds exclude the empty graph.",
+      "clause": "graph-domain",
+      "conclusion": "Each graph in this domain must satisfy the same edge inequality after the remaining hypotheses are supplied.",
+      "definitions": "SimpleGraph represents loopless undirected adjacency, Fintype.card reads the order, and IsBipartite expresses graph bipartiteness.",
+      "dependencies": "Mathlib supplies SimpleGraph, Fintype, IsBipartite and IsIsolated. The target applies these directly to G.",
+      "hypotheses": "The implications impose bipartiteness and absence of isolated vertices. The existence of a neighbor is required for each vertex.",
+      "nonvacuity": "A disjoint union of two three-vertex paths has six vertices and a unique minimum dominating set consisting of the two centers.",
+      "quantifiers": "The claim is universal in the finite vertex type, its Fintype instance and the simple graph on it. Every finite graph has a representation at this universe by relabelling.",
+      "scope_and_credit": "The finite simple graph convention appears on p. 1. The bipartite and no-isolate assumptions come from Koch and Narayan’s Conjecture 1 on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex in D requires no self-loop. The empty set can dominate only when the vertex type is empty.",
+      "clause": "dominating-set",
+      "conclusion": "The predicate identifies exactly the eligible dominating sets used in computing the minimum cardinality and its uniqueness.",
+      "definitions": "The Lean object D is a Set V, and the domination predicate uses membership in D or adjacency to a member of D.",
+      "dependencies": "Set membership and G.Adj encode the definition directly. Counting or comparing dominating sets happens in later clauses.",
+      "hypotheses": "Adjacency is that of the finite simple graph G. Each set is a subset of the vertex type by construction.",
+      "nonvacuity": "The full vertex set dominates every graph since each vertex belongs to it, so the family considered for the minimum has a member.",
+      "quantifiers": "For every vertex v outside D, some vertex w belonging to D is adjacent to v. Vertices already in D satisfy the first disjunct.",
+      "scope_and_credit": "Introduction p. 1 defines domination for vertices of V outside D. The disjunctive predicate is its equivalent finite-graph formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex finset gives an attained size even for an empty vertex type, and the main target separately requires gamma at least two.",
+      "clause": "domination-number",
+      "conclusion": "The resulting natural number is exactly gamma of G and is used for the uniqueness clause, the numerical hypotheses and the bound.",
+      "definitions": "On Fintype V, sets and their finite enumerations have the same cardinality. The set of attained natural sizes has a least element.",
+      "dependencies": "The target uses finite-set cardinality and the infimum on naturals. Their use preserves the minimum over all vertex subsets.",
+      "hypotheses": "Finiteness of the vertex type makes Finset.univ an available witness and makes every candidate vertex set finite.",
+      "nonvacuity": "Finset.univ dominates by membership, so the natural infimum comes from a nonempty collection of attained sizes.",
+      "quantifiers": "The natural infimum ranges over every n that is the cardinality of some dominating finset D of the given graph.",
+      "scope_and_credit": "Introduction p. 1 defines gamma of G as the minimum cardinality. The local definition encodes that same graph invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two different sets of the same minimum size make the hypothesis false. Dominating sets of larger size can coexist with the unique minimizer.",
+      "clause": "unique-minimum",
+      "conclusion": "Exactly one set attains the minimum, giving the graph hypothesis used to infer the conjectured edge bound.",
+      "definitions": "The predicate under unique existence is the conjunction of domination and the equation D.ncard = dominationNumber G.",
+      "dependencies": "Set.ncard gives ordinary subset cardinality here. The attainment and minimum characterization use finiteness of V.",
+      "hypotheses": "A candidate must dominate all vertices and attain the cardinality minimum. Every subset of the finite vertex type is eligible to be tested.",
+      "nonvacuity": "For two disjoint three-vertex paths the middle vertex of each path is the unique one-vertex dominator of its component, so their two centers give the unique minimum.",
+      "quantifiers": "The unique-existence binder ranges over every vertex subset D, with equality of sets providing the sense of uniqueness.",
+      "scope_and_credit": "Koch and Narayan’s p. 1 definition of a uniquely-dominatable graph is carried into the assumption of Conjecture 1 on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint gamma = 2 and the endpoint n = 3 gamma both remain in the domain. The star case gamma = 1 falls outside it.",
+      "clause": "numerical-hypotheses",
+      "conclusion": "When both order restrictions and the preceding graph conditions hold, the target requires the stated edge upper bound.",
+      "definitions": "The cardinalities n and gamma are natural numbers. Lean uses 2 ≤ gamma and 3 * gamma ≤ n, preserving both orientations.",
+      "dependencies": "The premises compare natural cardinals directly. The target retains both explicit hypotheses of the printed conjecture.",
+      "hypotheses": "Gamma is at least two and n is at least three times gamma, in addition to the graph structure and unique minimum.",
+      "nonvacuity": "The two-path example attains n = 3 gamma with gamma = 2, and the fixed counterexample has gamma = 4 and n = 14.",
+      "quantifiers": "Both inequalities apply to every graph through its computed domination number and the cardinality of its vertex type.",
+      "scope_and_credit": "Conjecture 1 p. 2 states both restrictions. Theorems 11 and 12 address the two included boundary families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even gamma gives equal halves. For odd gamma, a exceeds b by one, so the two factors cannot be interchanged in the asymmetric terms.",
+      "clause": "rounding",
+      "conclusion": "The aliases a and b abbreviate the ceiling and floor factors used in the printed cutoff and in the edge-bound formula.",
+      "definitions": "The rational quotient gamma divided by two is rounded upward for a and downward for b. Both Lean functions return integers.",
+      "dependencies": "Lean uses exact rational division and the Mathlib ceiling and floor operations, with integer output for the downstream arithmetic.",
+      "hypotheses": "Gamma is a natural cardinality. Converting it to the rationals before division preserves every half-integer.",
+      "nonvacuity": "At gamma = 3 the values are a = 2 and b = 1, as used in the paper’s p. 8 example with n = 10.",
+      "quantifiers": "The two half-roundings are evaluated for the domination number of each graph in the claimed domain.",
+      "scope_and_credit": "Conjecture 1 p. 2 writes the half-roundings inline in its formula. The frozen manuscript names them a and b for readability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative untruncated values yield zero. The value at n = 3 gamma is zero throughout the conjecture’s domain.",
+      "clause": "summation-limit",
+      "conclusion": "The resulting integer is the inclusive upper index of the sum. The printed minus sign before b and the final plus one are present.",
+      "definitions": "The target takes max with zero after the integer calculation n minus three gamma minus twice a minus b plus one.",
+      "dependencies": "The function depends on halfCeil and halfFloor, and its subtraction terms are integer operations with no natural subtraction.",
+      "hypotheses": "The graph cardinalities enter as naturals and are interpreted in integer arithmetic, preserving the sign before taking the maximum.",
+      "nonvacuity": "At the fixed witness (14, 4) the cutoff is zero. At (11, 2) the cutoff is three, so the nonempty range is represented too.",
+      "quantifiers": "For each n and gamma the cutoff is calculated from those values and the corresponding two half-roundings.",
+      "scope_and_credit": "Conjecture 1 p. 2 prints this cutoff. The separate Case 3 construction on p. 5 uses the remaining order n minus (3 gamma plus twice a minus b plus one).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 gamma both the minimum term and sum vanish. The positive cutoff case includes the last summand at i = Phi.",
+      "clause": "bound-formula",
+      "conclusion": "The resulting integer is m(n, gamma), with the first three terms and all summands on the right-hand side of the inequality.",
+      "definitions": "The bound adds 2 gamma, 2ab, the product of min(n − 3 gamma, 2a − b + 1) and (2a + 1), and the sum of (2a + 1) + ceil(i/2).",
+      "dependencies": "The Lean expression uses integer min and multiplication, rational ceiling, and a sum over Finset.Icc with integer endpoints.",
+      "hypotheses": "The graph hypotheses fix the domain n ≥ 3 gamma and gamma ≥ 2. Each summand rounds the rational i divided by two upward.",
+      "nonvacuity": "At (14, 4) the four terms are 8, 8, 10 and 0, giving 26. At (11, 2) the sum contains the terms 4, 4 and 5.",
+      "quantifiers": "For each n and gamma the finite sum ranges over all integers i from one through the cutoff, each appearing once.",
+      "scope_and_credit": "The frozen expression matches the display of Conjecture 1 on p. 2. The graph construction in Theorem 4 is a separate existential assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the proposed value is allowed by the weak inequality. Counterexamples must strictly exceed the value.",
+      "clause": "edge-inequality",
+      "conclusion": "The edge count is at most m(n, gamma). A disproof supplies one admissible graph with more than the proposed number of edges.",
+      "definitions": "The graph size s(G) is the number of edges. The Lean term G.edgeFinset.card counts edges once, and the count is coerced to an integer.",
+      "dependencies": "The left side uses Mathlib edgeFinset.card. The right side uses the local integer function on the same graph’s order and domination number.",
+      "hypotheses": "The graph is bipartite with no isolates, has a unique minimum dominating set and satisfies the two cardinality bounds.",
+      "nonvacuity": "The fixed TrureTuring declaration supplies an admissible 14-vertex graph with domination number four and 28 edges exceeding 26.",
+      "quantifiers": "The inequality is required for every finite simple graph satisfying all five preceding hypotheses.",
+      "scope_and_credit": "Koch and Narayan pose the positive upper-bound statement. The separate TrureTuring result at the pinned commit proves its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval is empty at zero and contains just i = 1 at one, matching the conventional indexed sum.",
+      "clause": "empty-sum",
+      "conclusion": "The sum contributes the additive identity zero in this case, leaving the first three terms of m.",
+      "definitions": "The Lean sum is over the closed integer interval from one to Phi. Its index set is empty when the endpoint is zero.",
+      "dependencies": "Finset.Icc has no members if its upper endpoint is less than its lower endpoint. Finset summation of an empty set equals zero.",
+      "hypotheses": "The max with zero ensures the endpoint is nonnegative. The empty sum is used when the endpoint equals zero.",
+      "nonvacuity": "The paper’s boundary n = 3 gamma and the fixed counterexample both exercise an empty interval on admissible inputs.",
+      "quantifiers": "The empty-sum convention applies to every n and gamma for which the cutoff evaluates to zero.",
+      "scope_and_credit": "The README makes explicit the standard empty-sum convention for the printed Conjecture 1 indexed display.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "035edfa3a69137b3ecd709be4e84a808a590bd9ffc60648c01eec753189ce44e",
+  "repository": "lean4human/L4H-20261210-041721-8226-Koch-Narayan-Bipartite-Edge-Bound",
+  "reviewer_operation": "site-review-y_-hQBFjCVgQwyKKSdL9UBxu8qso1k9QSPbhJZQeC0c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The definitions in the Introduction and the full p. 2 Conjecture 1 in arXiv:2511.01719v1 are covered by the graph-domain, domination, uniqueness, numerical-hypothesis, rounding, cutoff, formula, inequality and empty-sum clauses. The decoded English and Chinese statements and assumptions preserve the same conditions and the printed minus-b plus-one cutoff. The universal inequality retains its direction. The Case 3 remaining-order expression on p. 5 is documented separately, and the existence statements and partial cases are identified by their own theorem numbers. The frozen target is the positive proposition for either a proof or a disproof, with the pinned upstream result supplying the disproof.",
+  "source_digest": "9c1ee6b9c78b51c1b1938b85fe31f90640eafa7a818c2f5c61c8badfb5ba9e48",
+  "target_id": "proposition"
+}
