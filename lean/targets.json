@@ -24,6 +24,30 @@
           "value": "这一上界猜想旨在刻画二分性对具有唯一最小支配集的图的极大边数的影响，询问该表达式是否在全部允许的参数范围内均给出边数上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Gamma = 2 and n = 3 gamma are included, and every Phi of zero yields an empty sum. Gamma = 1 and n below 3 gamma are outside the quantified assumptions.",
+        "correspondence": {
+          "conclusion": "Every such graph has edge count at most the printed m(n, gamma), with the integer sum indexed from one through the printed Phi.",
+          "correspondence": "The Lean target uses a finite type, SimpleGraph, a minimum over attained natural cardinalities, unique existence on Set V and an integer inequality using exact rational half-roundings.",
+          "definitions": "The graph order counts vertices. The domination number is the least cardinality of a vertex subset that contains or neighbors each vertex. Graph size counts edges.",
+          "hypotheses": "The graph is finite and simple, bipartite, has no isolated vertex and has one minimum dominating set. Its domination number is at least two and its order is at least three times that number.",
+          "reviewer": "site-review-y_-hQBFjCVgQwyKKSdL9UBxu8qso1k9QSPbhJZQeC0c",
+          "scope": "The target is the universal upper bound of Conjecture 1 as printed. Theorem 4 and Corollary 7 are separate existence claims. Theorems 11 and 12 record the two source-proved ranges. The pin identifies the later formal refutation of the whole conjecture.",
+          "source_statement": "The source is Koch and Narayan, arXiv:2511.01719v1, Conjecture 1 on p. 2, with the finite simple graph, domination and uniqueness definitions on p. 1."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its mathematical ingredients are finite simple graphs, the bipartite and isolate predicates, finite set cardinality, natural infima and exact integer sums.",
+        "domains": "Graph vertices form a finite type, and disconnected graphs are allowed. The vertex and domination counts are natural numbers. The formula uses integers with rational quotients for rounding.",
+        "evidence": {
+          "audit_sha256": "16e58b2a0b275f1858bef7ff5bee45b0ad021421d09d782b5f4c51827b81b69a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "035edfa3a69137b3ecd709be4e84a808a590bd9ffc60648c01eec753189ce44e"
+        },
+        "nonvacuity": "Two disjoint three-vertex paths meet the hypotheses at n = 6 and gamma = 2. The fixed TrureTuring counterexample also meets them at n = 14 and gamma = 4.",
+        "preparer": "site-publication-58e5a6bfd85e886b8a958cbf5e3e86dc2afeb0a1",
+        "reviewer": "site-review-y_-hQBFjCVgQwyKKSdL9UBxu8qso1k9QSPbhJZQeC0c",
+        "source_sha256": "9c1ee6b9c78b51c1b1938b85fe31f90640eafa7a818c2f5c61c8badfb5ba9e48",
+        "target_digest": "86902356e45e3e3be1d32f292922ef733c7fc8f8d5678738e57c2901946fccc3"
+      },
       "source": {
         "authors": [
           "Garrison Koch",
@@ -35,7 +59,7 @@
         "revision": "58e5a6bfd85e886b8a958cbf5e3e86dc2afeb0a1",
         "sha256": "9c1ee6b9c78b51c1b1938b85fe31f90640eafa7a818c2f5c61c8badfb5ba9e48"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86902356e45e3e3be1d32f292922ef733c7fc8f8d5678738e57c2901946fccc3"
     }
   }
